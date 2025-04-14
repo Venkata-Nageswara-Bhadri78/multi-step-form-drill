@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden h-[100vh] lg:overflow-x-visible lg:bg-[hsl(217_100%_97%)] lg:flex lg:flex-row lg:justify-center lg:items-center">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png"/>
+
+    <title>Multi-step form</title>
+
+    <link href="./src/output.css" rel="stylesheet">
+    <style>
+      .body{
+        background-repeat: no-repeat;
+        font-family: 'ubuntuRegular', sans-serif;
+        background-image: url('assets/images/bg-sidebar-mobile.svg');
+      }
+      @media (min-width: 1024px) {
+        .body{
+          background-image: none;
+          
+        }
+        .part-one{
+          background-image: url('./assets/images/bg-sidebar-desktop.svg');
+          background-repeat: no-repeat;
+          background-size : cover;
+          background-position: center;
+          border-radius: 10px;
+        }
+      }
+      @font-face {
+        font-family: 'ubuntuBold';
+        src: url('assets/fonts/Ubuntu-Bold.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'UbuntuMedium';
+        src: url('assets/fonts/Ubuntu-Medium.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'ubuntuRegular';
+        src: url('assets/fonts/Ubuntu-Regular.ttf') format('truetype');
+      }
+    </style>
+    <script src="./dom.js" defer></script>
+    
+  </head>
+  <!-- bg-[hsl(217_100%_97%)] -->
+  <body class="body lg:w-[80%] lg:h-auto h-[100%] bg-[hsl(217_100%_97%)] lg:bg-white lg:rounded-[10px] lg:mx-auto">
+<div class="main-part h-[100%] lg:p-[50px] lg:flex lg:flex-row lg:justify-between lg:items-center">
+
+  <!---- Part - one -------->
+  <div class="part-one lg:w-[30%] lg:h-[500px]">
+    <div class="head-container lg:flex lg:flex-col lg:justify-start lg:items-start flex flex-row justify-evenly mx-auto p-[33px]">
+
+      <div class="lg:flex lg:flex-row lg:justify-center lg:items-center">
+        <div class="lg:p-[10px]"><div id="one" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">1</div></div>
+        <div class="hidden lg:block lg:text-[10px] lg:h-8">
+          <div class="lg:text-gray-600">STEP 1</div>
+          <div class="lg:text-white lg:font-[ubuntuBold]">YOUR INFO</div>
+        </div>
+      </div>
+
+      <div class="lg:flex lg:flex-row lg:justify-center lg:items-center">
+        <div class="lg:p-[10px]"><div id="two" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">2</div></div>
+        <div class="hidden lg:block lg:text-[10px] lg:h-8">
+          <div class="lg:text-gray-600">STEP 1</div>
+          <div class="lg:text-white lg:font-[ubuntuBold]">SELECT PLAN</div>
+        </div>
+      </div>
+
+
+      <div class="lg:flex lg:flex-row lg:justify-center lg:items-center">
+        <div class="lg:p-[10px]"><div id="three" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">3</div></div>
+        <div class="hidden lg:block lg:text-[10px] lg:h-8">
+          <div class="lg:text-gray-600">STEP 1</div>
+          <div class="lg:text-white lg:font-[ubuntuBold]">ADD-ONS</div>
+        </div>
+      </div>
+
+
+      <div class="lg:flex lg:flex-row lg:justify-center lg:items-center">
+        <div class="lg:p-[10px]"><div id="four" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">4</div></div>
+        <div class="hidden lg:block lg:text-[10px] lg:h-8">
+          <div class="lg:text-gray-600">STEP 1</div>
+          <div class="lg:text-white lg:font-[ubuntuBold]">SUMMARY</div>
+        </div>
+      </div>
+
+    <!--
+      <div id="one" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">1</div>
+      <div id="two" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">2</div>
+      <div id="three" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">3</div>
+      <div id="four" class="head-item h-8 w-8 border-1 text-white border-[hsl(206_94%_87%)] rounded-3xl flex justify-center items-center">4</div>
+    -->
+    </div>
+  </div>
+  <!------ Part - One ------>
+
+  <!------ Part - Two ------>
+  <div class="part-two lg:w-[70%] h-[100%] lg:h-[100%] ">
+  <!------------ PERSONAL INFO START----------->
+  <div class="part-two-a lg:h-[450px]">
+    <div id="personal-info" class="personal-info">
+      <div class="bg-white w-[90%] form-container mx-auto p-7 rounded-[9px]">
+        <h1 class="heading text-[25px] font-[ubuntuBold] text-[hsl(213_96%_18%)]">Personal info</h1>
+        <p class="text-gray-400">Please provide your name, email address, and phone number</p>
+  
+        <div class="input-container mt-[15px]">
+          <div class="input-item text-[13px]">Name</div>
+          <input name="name" class="p-[15px] text-[15px] border-1 border-[hsl(229_24%_87%)] h-10 rounded-[3px] w-full" type="text" placeholder="e.g. Stephen King">
+        </div>
+  
+        <div class="input-container mt-[15px]">
+          <div class="input-item text-[13px]">Email Address</div>
+          <input name ="email" class="p-[10px] text-[15px] border-1 border-[hsl(229_24%_87%)] h-10 rounded-[3px] w-full" type="text" placeholder="e.g. stephenking@lorem.com">
+        </div>
+  
+  
+        <div class="input-container mt-[15px]">
+          <div class="input-item text-[13px]">Phone Number</div>
+          <input name="phonenumber" class="p-[10px] text-[15px] border-1 border-[hsl(229_24%_87%)] h-10 rounded-[3px] w-full" type="text" placeholder="e.g. +1 234 567 890">
+        </div>
+      </div>
+    </div>
+  <!-------------- PERSONAL INFO END ------------>
+
+  <!-------------- PLAN SELECTION START --------->
+    <div class="plan-selection" id="plan-selection">
+
+      <div class="bg-white w-[90%] form-container mx-auto p-7 rounded-[9px]">
+        <h1 class="heading text-[25px] font-[ubuntuBold] text-[hsl(213_96%_18%)]">Select your plan</h1>
+        <p class="text-gray-400">You have to option of monthly or yearly billing</p>
+  <div class="lg:flex lg:flex-row lg:p-[50px] lg:justify-evenly"><!---->
+        <div class="box lg:flex-col hover:border-1 p-[7px] mt-[15px] flex flex-row justify-start border-1 rounded-[7px] text-[hsl(229_24%_87%)]">
+          <div class="logo p-[7px]"><img src="./assets/images/icon-arcade.svg"></div>
+          <div id="plan-0" class="plan font-[ubuntuMedium] p-[7px] flex flex-col justify-center">
+            <div class="plan-type text-[hsl(213_96%_18%)]">Arcade</div>
+            <div id="arcade-amount" class="amount text-gray-400 text-[12px]">$9/mo</div>
+          </div>
+        </div>
+  
+        <div class="box lg:flex-col hover:border-1 p-[7px] mt-[15px] flex flex-row justify-start border-1 rounded-[7px] text-[hsl(229_24%_87%)]">
+          <div class="logo p-[7px]"><img src="./assets/images/icon-advanced.svg"></div>
+          <div id="plan-1" class="plan font-[ubuntuMedium] p-[7px] flex flex-col justify-center">
+            <div class="plan-type text-[hsl(213_96%_18%)]">Advanced</div>
+            <div id="advanced-amount" class="amount text-gray-400 text-[12px]">$12/mo</div>
+          </div>
+        </div>
+  
+        <div class="box lg:flex-col hover:border-1 p-[7px] mt-[15px] flex flex-row justify-start border-1 rounded-[7px] text-[hsl(229_24%_87%)]">
+          <div class="logo p-[7px]"><img src="./assets/images/icon-pro.svg"></div>
+          <div id="plan-2" class="plan font-[ubuntuMedium] p-[7px] flex flex-col justify-center">
+            <div class="plan-type text-[hsl(213_96%_18%)]">Pro</div>
+            <div id="pro-amount" class="amount text-gray-400 text-[12px]">$15/mo</div>
+          </div>
+        </div>
+  </div> <!---->
+          <!-----Start of Toggle Switch Code-->
+        <div class="plan-changer font-[ubuntuMedium] flex flex-row justify-around items-center bg-[hsl(217_100%_97%)] mt-[15px] p-[10px] rounded-[8px]">
+          <div class="plan">Monthly</div>
+        
+          <!-- Hidden checkbox input used to toggle -->
+          <label class="relative inline-block w-[40px] h-[20px] cursor-pointer">
+            <input type="checkbox" class="sr-only peer" />
+            <div class="board bg-[hsl(213_96%_18%)] w-full h-full rounded-full peer-checked:bg-[hsl(213_96%_18%)] transition-colors"></div>
+            <div class="slider absolute top-[2.5px] left-[2.5px] h-[15px] w-[15px] bg-white rounded-full transition-transform peer-checked:translate-x-[20px]"></div>
+          </label>
+        
+          <div class="plan text-[hsl(231_11%_63%)]">Yearly</div>
+        </div>
+          <!------ End of Toggle Switch Code -------->          
+      </div>
+
+    </div>
+
+    <!------------- PLAN SELECTION END ------------->
+
+    <!------------- ADD ONS START ------------------>
+    <div class="add-ons" id="add-ons">
+
+      <div class="bg-white w-[90%] form-container mx-auto p-7 rounded-[9px]">
+        <h1 class="heading text-[25px] font-[ubuntuBold] text-[hsl(213_96%_18%)]">Pick add-ons</h1>
+        <p class="text-gray-400">Add-ons hlep enhance your gaming experience.</p>
+  
+        <div class="box border-[hsl(229_24%_87%)] p-[7px] mt-[15px] flex flex-row justify-between items-center border-1 rounded-[7px]">
+          <div class="p-[5px] w-[15%]"><input id="checkbox-1" class="c-box h-[20px] w-[20px] align-middle" type="checkbox"></div>
+          <div class="w-[65%]">
+            <div class="text-[15px] text-[hsl(213_96%_18%)] font-[ubuntuMedium]">Online service</div>
+            <div class="text-[hsl(229_24%_87%)] text-[12px]">Access to multiplayer games</div>
+          </div>
+          <div class="benifit w-[20%] text-[12px] text-[hsl(243_100%_62%)]">+$1/mo</div>
+        </div>
+
+        <div class="box border-[hsl(229_24%_87%)] p-[7px] mt-[15px] flex flex-row justify-between items-center border-1 rounded-[7px]">
+          <div class="p-[5px] w-[15%]"><input id="checkbox-2" class="c-box h-[20px] w-[20px] align-middle" type="checkbox"></div>
+          <div class="w-[65%]">
+            <div class="text-[15px] text-[hsl(213_96%_18%)] font-[ubuntuMedium]">Larger storage</div>
+            <div class="text-[hsl(229_24%_87%)] text-[12px]">Extra 1TB of cloud save</div>
+          </div>
+          <div class="benifit w-[20%] text-[12px] text-[hsl(243_100%_62%)]">+$2/mo</div>
+        </div>
+  
+        <div class="box border-[hsl(229_24%_87%)] p-[7px] mt-[15px] flex flex-row justify-between items-center border-1 rounded-[7px]">
+          <div class="p-[5px] w-[15%]"><input id="checkbox-3" class="c-box h-[20px] w-[20px] align-middle" type="checkbox"></div>
+          <div class="w-[65%]">
+            <div class="text-[15px] text-[hsl(213_96%_18%)] font-[ubuntuMedium]">Customizable profile</div>
+            <div class="text-[hsl(229_24%_87%)] text-[12px]">Custom theme on your profile</div>
+          </div>
+          <div class="benifit w-[20%] text-[12px] text-[hsl(243_100%_62%)]">+$2/mo</div>
+        </div>
+
+      </div>
+
+    </div>
+    <!------------ ADD ONS END ------------->
+    
+    <!------------ FINISHING UP START ------>
+      <div class="finishing" id="finishing">
+
+        <div class="bg-white w-[90%] form-container mx-auto p-7 rounded-[9px]">
+          <h1 class="heading text-[25px] font-[ubuntuBold] text-[hsl(213_96%_18%)]">Finishing up</h1>
+          <p class="text-gray-400">Double-check everythin looks OK before confirming.</p>
+  
+            <div class="main text-[13px] pt-[13px] bg-[hsl(231_100%_99%)] p-[10px]">
+              <div class="p-[5px] flex flex-row justify-between items-center">
+                <div class="flex flex-col">
+                  <div id="selected-plan" class="text-[hsl(213_96%_18%)] font-[ubuntuBold]">Arcade (Monthly)</div>
+                  <div id="plan-change" class="underline"><a>Change</a></div>
+                </div>
+                <div id="selected-amount" class="text-[hsl(213_96%_18%)] font-[ubuntuBold]">$9/mo</div>
+              </div>
+              <hr>
+              <!------------------Start >>>>>>>> -->
+              <div id="ben-1" class="p-[5px] flex flex-row justify-between">
+                <div class="text-[hsl(231_11%_63%)]">Online service</div>
+                <div class="price text-[hsl(213_96%_18%)]">+$1/mo</div>
+              </div>
+  
+              <div id="ben-2" class="p-[5px] flex flex-row justify-between">
+                <div class="text-[hsl(231_11%_63%)]">Larger storage</div>
+                <div class="price text-[hsl(213_96%_18%)]">+$2/mo</div>
+              </div>
+
+              <div id="ben-3" class="p-[5px] flex flex-row justify-between">
+                <div class="text-[hsl(231_11%_63%)]">Customizable Profile</div>
+                <div class="price text-[hsl(213_96%_18%)]">+$2/mo</div>
+              </div>
+
+            </div>
+  
+            <div class="p-[15px] text-[13px] flex flex-row justify-between">
+              <div class="text-[hsl(231_11%_63%)]">Total (per month)</div>
+              <div id="total-amount" class="text-[hsl(243_100%_62%)] font-[ubuntuBold]">+$12/mo</div>
+            </div>
+        </div>
+      </div>
+    <!-------------- FINISHING UP END ----------->
+    
+    <!-------------- THANKYOU PAGE START -------->
+    
+      <div class="thank-you" id="thank-you">
+
+        <div class="bg-white w-[90%] pb-[70px] form-container mx-auto p-7 rounded-[9px] flex flex-col justify-center items-center">
+          <div class="p-[15px]"><img width="50px" src="./assets/images/icon-thank-you.svg"></div>
+          <h1 class="heading text-[25px] font-[ubuntuBold] text-[hsl(213_96%_18%)]">Thank You!</h1>
+          <p class="text-gray-400 text-center text-[15px]">Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need support, please feel free to email us at support@loremgaming.com</p>
+        </div>
+
+      </div>
+  </div> <!---->
+    <!-------------- THANKYOU PAGE END ---------->
+<div class="foot w-[95%] mx-auto flex flex-row justify-center items-center">
+    <footer id="footer" class="footer lg:self-center lg:w-[90%] lg:relative text-[15px] fixed bottom-0 bg-white w-full flex flex-row justify-between items-center h-[70px]">
+      <div id="back-button" class="p-[15px] text-[hsl(231_11%_63%)]">Go Back</div>
+      <div id="next-button" class="p-[15px]"><button id = "for-bot" class="flex justify-center items-center rounded-[4px] h-[37px] bg-[hsl(213_96%_18%)] text-white p-[10px]">Next Step</button></div>
+    </footer>
+</div>
+
+  </div>
+
+  <!-------------- PART TWO END --------------->
+</div>
+
+
+</body>
+
+
+</html>
+
